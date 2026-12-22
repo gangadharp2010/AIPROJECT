@@ -22,22 +22,28 @@ This repository represents my **AI/ML learning and project portfolio**, covering
 
 The projects focus on practical business and technical problems including:
 
-- 📊 Business & customer analytics
-- 📈 Predictive modeling
-- 🎯 Advertisement click prediction
-- 🚕 Ride-hailing analytics
+- 📊 Business, customer, and operational analytics
+- 📈 Predictive modeling and forecasting
+- 🎯 Advertisement click-through-rate (CTR) prediction
+- 🚕 Ride-hailing analytics and ride-completion prediction
 - 🎥 YouTube Shorts performance prediction
-- 🛒 Recommendation systems
-- 👁️ Computer vision
-- 🌍 Country segmentation
-- 🎯 Ad targeting
+- 🛒 Recommendation systems and product personalization
+- 👁️ Computer vision, object detection, and image anonymization
+- 🌍 Country segmentation and development analytics
+- 🎯 Ad targeting and audience optimization
 - 💰 Sales forecasting from campaign data
-- 🔎 Domain-specific RAG
-- 🛡️ AI governance and vendor risk assessment
+- 🔎 Domain-specific Retrieval-Augmented Generation (RAG)
+- 🛡️ AI governance, trustworthy AI, and vendor risk assessment
 - 🧠 LLM fine-tuning using LoRA / PEFT
-- 🚗 Driver drowsiness and road safety monitoring
-- 💼 Customer retention and churn analytics
+- 🚗 Driver drowsiness detection and road-safety monitoring
+- 💼 Customer retention, churn prediction, and retention analytics
 - 📈 Fundamental stock analysis and financial analytics
+- 🤖 Agentic AI applications and multi-step workflow orchestration
+- 🐞 AI-powered automated debugging and Python code repair
+- 🔄 LLM-driven error diagnosis, code correction, and execution validation
+- 🧩 LangGraph and LangChain-based agent workflows
+- 🛠️ AI-assisted developer productivity and software engineering automation
+- 🔥 Fire sprinkler device monitoring and event-driven engineering applications
 
 The overall objective is to develop **end-to-end AI solutions**, from understanding the problem and data to model development, evaluation, explainability, and deployment-oriented thinking.
 
@@ -242,6 +248,22 @@ A Python travel assistant organized around a conversational agent, travel tools,
 
 ---
 
+### 19. Agentic Bug Fixing — AI-Powered Python Repair
+
+**Domain:** Agentic AI / Developer Productivity / Automated Debugging
+
+A Gradio-based Python application that uses a LangGraph workflow and an OpenAI-backed repair chain to inspect a submitted function, execute it with supplied arguments, diagnose failures, request a proposed correction, and retry execution within a configured attempt limit.
+
+**Implemented components:** Gradio 6 interface, LangGraph workflow/state, prompt-driven repair, Python AST-based source validation, function loading and execution, unified diff rendering, execution logs, example bug scenarios, pytest tests, and Docker Compose deployment assets.
+
+**Technologies:** Python 3.12, Gradio, LangChain Core, LangChain OpenAI, LangGraph, OpenAI API, Python AST, pytest, Docker.
+
+📂 [Project folder](19.Agentic%20Bug%20Fixing/) · [Project README](19.Agentic%20Bug%20Fixing/README.md) · [Architecture](19.Agentic%20Bug%20Fixing/docs/architecture.md) · [Deployment guide](19.Agentic%20Bug%20Fixing/docs/deployment.md)
+
+> **Security note:** The current demonstration executor uses Python `exec()` and is not an isolation boundary. Do not expose it to untrusted users without a separately hardened execution sandbox.
+
+---
+
 ## 🛡️ Responsible AI & Governance
 
 ### 13. Vendor Verdict — Can We Trust This AI Tool?
@@ -299,6 +321,7 @@ A Streamlit and command-line application that coordinates specialist agents for 
 | 15 Fundamental Stock Analysis | Agentic AI / finance | Python app, Streamlit, reports |
 | 16 Customer Retention | Customer analytics | Executed notebook, model and outputs |
 | 17 Trip Buddy | Agentic AI / MCP | Python application, tests, Docker |
+| 19 Agentic Bug Fixing | Agentic AI / developer tooling | Gradio UI, LangGraph workflow, tests, Docker |
 
 ---
 
@@ -364,6 +387,12 @@ A Streamlit and command-line application that coordinates specialist agents for 
 - Model Context Protocol (MCP)
 - MCP Clients and Servers
 - Tool Calling / Tool Orchestration
+- Graph-Based Agent Workflows (LangGraph)
+- Agent State Management and Conditional Routing
+- LLM-Assisted Code Debugging and Repair
+- Python AST-Based Source Validation
+- Execution Diagnostics and Bounded Retry Loops
+- Unified Code Diff Generation
 - Conversational AI
 - Gradio
 - Hugging Face
@@ -391,11 +420,31 @@ A Streamlit and command-line application that coordinates specialist agents for 
 - AI Governance
 - Decision Confidence
 
+## 🧩 Agentic AI & Application Engineering
+
+- LangGraph
+- LangChain Core
+- LangChain OpenAI
+- Agent State and Workflow Design
+- Prompt-Based Code Repair
+- Python AST Parsing
+- Gradio Interfaces
+
+## 🧪 Software Quality & Deployment
+
+- pytest
+- Unit and Regression Testing
+- Docker
+- Docker Compose
+- Environment-Based Configuration
+- Python 3.12
+
 ## 🛠️ Development Tools
 
 - Jupyter Notebook
 - Google Colab
 - Kaggle
+- Visual Studio Code
 - Git
 - GitHub
 
@@ -425,6 +474,14 @@ AIPROJECT/
 ├── 16.AI-Powered Customer Retention Analytics/
 ├── 17.Trip AI Agent with MCP/
 │   └── trip_buddy_agent/
+├── 18.fire-sprinkler-monitoring-ai-platform/
+├── 19.Agentic Bug Fixing/
+│   ├── app/
+│   ├── deployment/
+│   ├── docs/
+│   ├── scripts/
+│   ├── tests/
+│   └── requirements.txt
 ├── assets/
 └── README.md
 ```
@@ -510,7 +567,8 @@ Grounded Response
 | 👁️ Computer Vision | YOLOv8, image anonymization, driver safety monitoring |
 | 🧠 Deep Learning | Neural networks, vision, MobileNetV2-based classification |
 | ✨ Generative AI | LLM applications, conversational travel assistant |
-| 🧭 Agentic AI & MCP | Tool-using travel agent, MCP client and specialized servers |
+| 🧭 Agentic AI & MCP | Trip Buddy travel agent, MCP client and specialized servers |
+| 🛠️ Agentic Developer Tools | LangGraph-based Python debugging, AI repair loop, source validation, execution diagnostics and unified diffs |
 | 🔎 RAG | Domain-specific and travel-knowledge retrieval |
 | 🧬 LLM Fine-Tuning | LoRA / PEFT |
 | 🛡️ AI Governance | Vendor trust, evidence-based compliance, security and privacy assessment |
@@ -588,6 +646,28 @@ Fine-Tuning
 Evaluation
        ↓
 Adapted LLM
+```
+
+### Agentic AI → Automated Code Repair
+
+```text
+Python Function + Arguments
+          ↓
+     Source Validation
+          ↓
+      Code Execution
+          ↓
+   Error / Result Analysis
+          ↓
+    LangGraph Routing
+          ↓
+    LLM Repair Proposal
+          ↓
+   Candidate Validation
+          ↓
+      Re-execution
+          ↓
+  Code Diff + Execution Log
 ```
 
 ---
@@ -671,6 +751,12 @@ This portfolio provides hands-on experience in:
 - Object Detection
 - Driver Drowsiness Detection
 - Generative AI
+- Agentic AI and Graph-Based Workflows
+- LLM-Assisted Debugging and Code Repair
+- Python AST-Based Source Validation
+- Automated Code Execution and Diagnostics
+- Bounded Agent Retry Workflows
+- Unified Code Diff Generation
 - Retrieval-Augmented Generation
 - Vector Search
 - Embeddings
@@ -708,6 +794,10 @@ This roadmap reflects the repository structure currently checked into `main`. A 
 - [x] RAG travel-knowledge retrieval and SQLite-backed conversation memory
 - [x] Project-specific requirements, Dockerfile, and test modules for selected components
 - [x] Trustworthy-AI / vendor assessment work through Vendor Verdict AI
+- [x] Agentic Bug Fixing application with Gradio UI, LangGraph repair workflow, execution diagnostics, diff output, pytest suite, and Docker Compose assets
+- [x] LangChain Core and LangChain OpenAI integration for the code-repair prompt chain
+- [x] Python AST-based source validation and bounded AI repair attempts
+- [x] Test modules for code analysis, execution, diff generation, and agent behavior
 
 ## 🚧 Improve consistency and completeness
 
@@ -722,6 +812,12 @@ This roadmap reflects the repository structure currently checked into `main`. A 
 
 ## 🎯 Planned platform and MLOps capabilities
 
+- [ ] Introduce a hardened code-execution sandbox for Agentic Bug Fixing with process/container isolation, resource limits, filesystem restrictions, and network controls
+- [ ] Add human approval before accepting or exporting AI-generated code changes
+- [ ] Add structured traces for LangGraph nodes, model calls, repair attempts, and execution outcomes
+- [ ] Create repair evaluation datasets and track fix success rate, regression rate, retries, latency, and token cost
+- [ ] Add configurable model/provider selection and resilient fallback behavior
+- [ ] Add authentication, authorization, rate limiting, and audit logging before exposing the repair UI beyond local development
 - [ ] Add experiment tracking and model registry workflows (for example, MLflow)
 - [ ] Establish CI/CD pipelines for linting, tests, builds, and deployment
 - [ ] Add end-to-end MLOps workflows for data/model versioning, reproducibility, and controlled releases
@@ -744,6 +840,7 @@ The portfolio spans the following AI engineering areas:
 | 🤖 **Machine Learning** | Predictive modeling and recommendation systems |
 | 👁️ **Deep Learning** | Computer vision and neural networks |
 | 🧠 **Generative AI** | RAG, LLMs, embeddings, fine-tuning, MCP-based agents and conversational assistants |
+| 🧭 **Agentic Developer Tools** | LangGraph workflows for AI-assisted debugging, code repair, validation, and execution feedback |
 | 🛡️ **AI Governance** | Trust and risk assessment for AI adoption |
 | 💼 **Customer Intelligence** | Retention, churn prevention, and business actionability |
 | 📈 **Financial Intelligence** | Fundamental stock analysis and company screening |
