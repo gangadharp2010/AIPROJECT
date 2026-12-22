@@ -499,6 +499,14 @@ AIPROJECT/
 │   ├── scripts/
 │   ├── tests/
 │   └── requirements.txt
+├── 20.Enterprice Text2SQL/
+│   ├── ai-service/
+│   ├── api-gateway/
+│   ├── database/
+│   ├── docs/
+│   ├── evaluation/
+│   ├── docker-compose.yml
+│   └── README.md
 ├── assets/
 └── README.md
 ```
@@ -584,7 +592,8 @@ Grounded Response
 | 👁️ Computer Vision | YOLOv8, image anonymization, driver safety monitoring |
 | 🧠 Deep Learning | Neural networks, vision, MobileNetV2-based classification |
 | ✨ Generative AI | LLM applications, conversational travel assistant |
-| 🧭 Agentic AI & MCP | Trip Buddy travel agent, MCP client and specialized servers |\n| 🗣️ Natural-Language Data Access | Enterprise Text-to-SQL, schema retrieval, SQL validation and read-only PostgreSQL access |
+| 🧭 Agentic AI & MCP | Trip Buddy travel agent, MCP client and specialized servers |
+| 🗣️ Natural-Language Data Access | Enterprise Text-to-SQL, schema retrieval, SQL validation and read-only PostgreSQL access |
 | 🛠️ Agentic Developer Tools | LangGraph-based Python debugging, AI repair loop, source validation, execution diagnostics and unified diffs |
 | 🔎 RAG | Domain-specific and travel-knowledge retrieval |
 | 🧬 LLM Fine-Tuning | LoRA / PEFT |
@@ -815,6 +824,7 @@ This roadmap reflects the repository structure currently checked into `main`. A 
 - [x] LangChain Core and LangChain OpenAI integration for the code-repair prompt chain
 - [x] Python AST-based source validation and bounded AI repair attempts
 - [x] Test modules for code analysis, execution, diff generation, and agent behavior
+- [x] Enterprise Text-to-SQL starter with .NET 10 API gateway, Python FastAPI AI service, Azure OpenAI, PostgreSQL/pgvector, SQLGlot validation, read-only database access, and a golden-question evaluation harness
 
 ## 🚧 Improve consistency and completeness
 
