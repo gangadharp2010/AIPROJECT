@@ -44,6 +44,8 @@ The projects focus on practical business and technical problems including:
 - 🧩 LangGraph and LangChain-based agent workflows
 - 🛠️ AI-assisted developer productivity and software engineering automation
 - 🔥 Fire sprinkler device monitoring and event-driven engineering applications
+- 🗣️ Enterprise Text-to-SQL for natural-language analytics over PostgreSQL
+- 🔐 Governed LLM-to-SQL workflows with schema retrieval, read-only execution, and query validation
 
 The overall objective is to develop **end-to-end AI solutions**, from understanding the problem and data to model development, evaluation, explainability, and deployment-oriented thinking.
 
@@ -261,6 +263,21 @@ A Gradio-based Python application that uses a LangGraph workflow and an OpenAI-b
 📂 [Project folder](19.Agentic%20Bug%20Fixing/) · [Project README](19.Agentic%20Bug%20Fixing/README.md) · [Architecture](19.Agentic%20Bug%20Fixing/docs/architecture.md) · [Deployment guide](19.Agentic%20Bug%20Fixing/docs/deployment.md)
 
 > **Security note:** The current demonstration executor uses Python `exec()` and is not an isolation boundary. Do not expose it to untrusted users without a separately hardened execution sandbox.
+
+---
+
+### 20. Enterprise Text-to-SQL — Hybrid .NET + Python + Azure OpenAI
+**Domain:** Generative AI / Agentic Analytics / Natural-Language Data Access
+
+An enterprise-oriented natural-language analytics starter that translates business questions into SQL over a device-monitoring data model. A .NET 10 API gateway forwards requests to a Python FastAPI AI service, which uses Azure OpenAI and schema/business-context retrieval to generate SQL for PostgreSQL.
+
+**Implemented components:** PostgreSQL 16 with pgvector; enterprise-style sites, assets, devices, sensors, telemetry and events tables; synthetic sample data; dynamic schema introspection; business-glossary ingestion; Azure OpenAI embeddings and semantic retrieval; LLM-based SQL generation; SQLGlot single-SELECT validation and table allowlisting; a separate read-only database role; statement timeout; Docker Compose orchestration; and a golden-question evaluation harness.
+
+**Technologies:** .NET 10, ASP.NET Core, Python 3.12, FastAPI, Azure OpenAI, PostgreSQL 16, pgvector, SQLGlot, psycopg, Docker Compose.
+
+📂 [Project folder](20.Enterprice%20Text2SQL/) · [Project README and setup guide](20.Enterprice%20Text2SQL/README.md)
+
+> **Security note:** This is a development starter, not a production security certification. Production use requires identity-derived tenant authorization, database-enforced row/column controls, hardened SQL validation, auditability, private networking, and secret management.
 
 ---
 
@@ -482,6 +499,14 @@ AIPROJECT/
 │   ├── scripts/
 │   ├── tests/
 │   └── requirements.txt
+├── 20.Enterprice Text2SQL/
+│   ├── ai-service/
+│   ├── api-gateway/
+│   ├── database/
+│   ├── docs/
+│   ├── evaluation/
+│   ├── docker-compose.yml
+│   └── README.md
 ├── assets/
 └── README.md
 ```
@@ -568,6 +593,7 @@ Grounded Response
 | 🧠 Deep Learning | Neural networks, vision, MobileNetV2-based classification |
 | ✨ Generative AI | LLM applications, conversational travel assistant |
 | 🧭 Agentic AI & MCP | Trip Buddy travel agent, MCP client and specialized servers |
+| 🗣️ Natural-Language Data Access | Enterprise Text-to-SQL, schema retrieval, SQL validation and read-only PostgreSQL access |
 | 🛠️ Agentic Developer Tools | LangGraph-based Python debugging, AI repair loop, source validation, execution diagnostics and unified diffs |
 | 🔎 RAG | Domain-specific and travel-knowledge retrieval |
 | 🧬 LLM Fine-Tuning | LoRA / PEFT |
@@ -798,6 +824,7 @@ This roadmap reflects the repository structure currently checked into `main`. A 
 - [x] LangChain Core and LangChain OpenAI integration for the code-repair prompt chain
 - [x] Python AST-based source validation and bounded AI repair attempts
 - [x] Test modules for code analysis, execution, diff generation, and agent behavior
+- [x] Enterprise Text-to-SQL starter with .NET 10 API gateway, Python FastAPI AI service, Azure OpenAI, PostgreSQL/pgvector, SQLGlot validation, read-only database access, and a golden-question evaluation harness
 
 ## 🚧 Improve consistency and completeness
 
