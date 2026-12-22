@@ -281,6 +281,30 @@ An enterprise-oriented natural-language analytics starter that translates busine
 
 ---
 
+
+### 21. AI-Assisted Vehicle Damage Assessment & Claims Processing
+**Domain:** Agentic AI / Insurance Technology / Claims Automation
+
+A Python-based vehicle claims workflow demonstration that brings together claim intake, evidence upload, specialist assessment agents, illustrative repair estimation, and human adjuster review. The application separates a Streamlit user interface from a FastAPI backend and orchestrates the assessment steps with LangGraph.
+
+**Workflow:** Claim intake → vehicle-image evidence upload → damage assessment → policy-rule signal → fraud triage → illustrative repair estimate → decision synthesis → human adjuster review.
+
+**Implemented components:**
+- Streamlit interface for new-claim submission, image uploads, adjuster review, and claims history.
+- FastAPI endpoints for claim creation, evidence upload, assessment execution, claim retrieval, and human-review actions.
+- LangGraph specialist nodes for damage assessment, policy review, fraud triage, repair estimation, and decision synthesis.
+- SQLite persistence for claims, assessment results, and human-review records.
+- Local evidence-file storage and configurable application settings.
+- Explicit human-review routing for uncertain or higher-impact cases.
+
+**Technologies:** Python, Streamlit, FastAPI, LangGraph, SQLite, Pydantic, Requests.
+
+**Repository artifacts:** Application source, backend agent workflow, configuration and database modules, requirements, environment example, project setup guide, and HTML demo walkthrough.
+
+📂 [Project folder](21.AI-Assisted%20Vehicle%20Damage%20Assessment%20%26%20Claims%20Processing/) · [Project README](21.AI-Assisted%20Vehicle%20Damage%20Assessment%20%26%20Claims%20Processing/vehicle_claims_agentic_ai/README.md) · [HTML demo walkthrough](21.AI-Assisted%20Vehicle%20Damage%20Assessment%20%26%20Claims%20Processing/vehicle_claims_agentic_ai_demo_walkthrough.html)
+
+> **Important:** This repository currently provides a deterministic, simulated MVP. Damage findings, policy signals, fraud indicators, and repair estimates are demonstration outputs—not validated computer-vision predictions, coverage determinations, fraud findings, binding repair quotes, or claim settlement decisions. Human review is required; do not use the demo to approve, reject, or pay real claims. Production use needs validated models and policy integrations, strong identity and tenant controls, secure evidence storage, audit trails, and operational safeguards.
+
 ## 🛡️ Responsible AI & Governance
 
 ### 13. Vendor Verdict — Can We Trust This AI Tool?
@@ -500,6 +524,13 @@ AIPROJECT/
 │   ├── tests/
 │   └── requirements.txt
 ├── 20.Enterprice Text2SQL/
+21.AI-Assisted Vehicle Damage Assessment & Claims Processing/
+  └── vehicle_claims_agentic_ai/
+      ├── backend/          # FastAPI API and LangGraph agents
+      ├── frontend/         # Streamlit claims interface
+      ├── data/uploads/     # Local demo evidence uploads
+      ├── README.md
+      └── requirements.txt
 │   ├── ai-service/
 │   ├── api-gateway/
 │   ├── database/
