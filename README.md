@@ -362,7 +362,10 @@ A Streamlit and command-line application that coordinates specialist agents for 
 | 15 Fundamental Stock Analysis | Agentic AI / finance | Python app, Streamlit, reports |
 | 16 Customer Retention | Customer analytics | Executed notebook, model and outputs |
 | 17 Trip Buddy | Agentic AI / MCP | Python application, tests, Docker |
+| 18 Fire Sprinkler Monitoring AI | IoT / monitoring / AI platform | Microservices-oriented monitoring project |
 | 19 Agentic Bug Fixing | Agentic AI / developer tooling | Gradio UI, LangGraph workflow, tests, Docker |
+| 20 Enterprise Text-to-SQL | Generative AI / data engineering | .NET 10 API, FastAPI AI service, PostgreSQL/pgvector |
+| 21 Vehicle Damage Assessment & Claims | Agentic AI / insurance technology | Streamlit UI, FastAPI, LangGraph workflow, SQLite |
 
 ---
 
@@ -524,13 +527,6 @@ AIPROJECT/
 │   ├── tests/
 │   └── requirements.txt
 ├── 20.Enterprice Text2SQL/
-21.AI-Assisted Vehicle Damage Assessment & Claims Processing/
-  └── vehicle_claims_agentic_ai/
-      ├── backend/          # FastAPI API and LangGraph agents
-      ├── frontend/         # Streamlit claims interface
-      ├── data/uploads/     # Local demo evidence uploads
-      ├── README.md
-      └── requirements.txt
 │   ├── ai-service/
 │   ├── api-gateway/
 │   ├── database/
@@ -538,6 +534,14 @@ AIPROJECT/
 │   ├── evaluation/
 │   ├── docker-compose.yml
 │   └── README.md
+├── 21.AI-Assisted Vehicle Damage Assessment & Claims Processing/
+│   ├── vehicle_claims_agentic_ai/
+│   │   ├── backend/        # FastAPI API and LangGraph agents
+│   │   ├── frontend/       # Streamlit claims interface
+│   │   ├── data/uploads/   # Local demo evidence uploads
+│   │   ├── README.md
+│   │   └── requirements.txt
+│   └── vehicle_claims_agentic_ai_demo_walkthrough.html
 ├── assets/
 └── README.md
 ```
@@ -620,12 +624,14 @@ Grounded Response
 | 🤖 Machine Learning | Classification, regression, clustering |
 | 🎯 Recommendation Systems | Product personalization |
 | 📈 Predictive Analytics | CTR, ride-hailing, content performance, campaign sales forecasting |
-| 👁️ Computer Vision | YOLOv8, image anonymization, driver safety monitoring |
+| 👁️ Computer Vision | YOLOv8 license-plate blurring, driver drowsiness, and vehicle-damage assessment workflow (simulated MVP) |
 | 🧠 Deep Learning | Neural networks, vision, MobileNetV2-based classification |
-| ✨ Generative AI | LLM applications, conversational travel assistant |
-| 🧭 Agentic AI & MCP | Trip Buddy travel agent, MCP client and specialized servers |
+| ✨ Generative AI | LLM applications, conversational travel assistant, enterprise Text-to-SQL |
+| 🧭 Agentic AI & MCP | Trip Buddy, claims workflow orchestration, and specialist-agent patterns |
 | 🗣️ Natural-Language Data Access | Enterprise Text-to-SQL, schema retrieval, SQL validation and read-only PostgreSQL access |
 | 🛠️ Agentic Developer Tools | LangGraph-based Python debugging, AI repair loop, source validation, execution diagnostics and unified diffs |
+| 🚗 Insurance & Claims Automation | Claim intake, evidence upload, simulated damage/policy/fraud triage, repair estimation, human review |
+| 🔥 IoT & Operational Monitoring | Fire sprinkler monitoring platform and event-driven monitoring concepts |
 | 🔎 RAG | Domain-specific and travel-knowledge retrieval |
 | 🧬 LLM Fine-Tuning | LoRA / PEFT |
 | 🛡️ AI Governance | Vendor trust, evidence-based compliance, security and privacy assessment |
@@ -856,6 +862,8 @@ This roadmap reflects the repository structure currently checked into `main`. A 
 - [x] Python AST-based source validation and bounded AI repair attempts
 - [x] Test modules for code analysis, execution, diff generation, and agent behavior
 - [x] Enterprise Text-to-SQL starter with .NET 10 API gateway, Python FastAPI AI service, Azure OpenAI, PostgreSQL/pgvector, SQLGlot validation, read-only database access, and a golden-question evaluation harness
+- [x] Vehicle claims assessment demo with Streamlit intake/review UI, FastAPI claim APIs, LangGraph specialist workflow, SQLite persistence, evidence uploads, and human-review actions
+- [x] Fire sprinkler monitoring AI platform project folder represented in the portfolio inventory
 
 ## 🚧 Improve consistency and completeness
 
