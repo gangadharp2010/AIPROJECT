@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle Claims AI — Demo Walkthrough</title>
+<style>
+:root{--navy:#10234d;--blue:#2457d6;--cyan:#087f8c;--ink:#17243a;--muted:#65738a;--line:#dce4ef;--bg:#f3f6fb;--white:#fff;--green:#168052;--amber:#a85b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:#10234df2;color:#fff;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;backdrop-filter:blur(10px)}.brand{font-weight:750;letter-spacing:.02em}.top button{background:#fff;color:var(--navy);border:0;border-radius:7px;padding:8px 12px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(120deg,#10234d,#2457a8 65%,#087f8c);color:white;padding:54px max(24px,calc((100% - 1180px)/2)) 48px}.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#c8dcff;font-weight:700}.hero h1{font-size:clamp(32px,4.5vw,54px);line-height:1.08;max-width:900px;margin:13px 0}.hero p{font-size:18px;max-width:850px;color:#e5edff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{font-size:12px;border:1px solid #ffffff55;background:#ffffff15;border-radius:30px;padding:5px 11px}
+.wrap{max-width:1220px;margin:auto;padding:25px 22px}.introgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:-5px}.metric,.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 5px 22px #182c4b0a}.metric strong{display:block;font-size:20px;color:var(--blue)}.metric span{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}nav a{color:#33435e;text-decoration:none;background:white;border:1px solid var(--line);padding:7px 11px;border-radius:30px;font-size:13px}nav a:hover{background:#eaf0ff;color:var(--blue)}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin:17px 0;box-shadow:0 5px 22px #182c4b0a}h2{font-size:25px;line-height:1.25;margin:0 0 13px}h3{font-size:18px;margin:21px 0 8px}h4{margin:0 0 6px}.sub{color:var(--muted);margin-top:-5px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fff}.card p{margin:5px 0;color:#526178;font-size:14px}.num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#eaf0ff;color:var(--blue);font-weight:800;margin-right:7px}
+.callout{padding:13px 15px;background:#eef3ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;margin:14px 0}.callout.green{background:#eaf7ef;border-color:var(--green)}.callout.amber{background:#fff4e8;border-color:var(--amber)}
+.diagram{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}.layer{max-width:900px;margin:8px auto;border:1px solid #cbd6e7;border-radius:9px;padding:12px;text-align:center;background:white}.layer b{display:block}.layer small{color:var(--muted)}.lblue{background:#edf2ff;border-color:#a9bdf1}.lteal{background:#e8f8f7;border-color:#a1d9d4}.lpurple{background:#f3efff;border-color:#c8b9f1}.lorange{background:#fff4e9;border-color:#efc493}.arrow{text-align:center;color:#7b8aa1;font-size:21px;line-height:1.1}.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.agent{background:#fff;border:1px solid #c8b9f1;border-radius:8px;padding:9px;font-size:13px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.step{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}.step b{display:block;color:var(--blue);margin-bottom:5px}.step small{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#eff3f9}
+pre{background:#111827;color:#e7eef9;padding:15px;border-radius:9px;overflow:auto;font:12.5px/1.55 Consolas,monospace}
+details{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:9px 0}summary{cursor:pointer;font-weight:700}
+.speaker{background:#f7f9fd;border:1px dashed #b8c6da;border-radius:9px;padding:13px;margin-top:12px}.speaker b{color:var(--blue)}.check{list-style:none;padding:0}.check li{padding:6px 0;border-bottom:1px solid #edf0f5}.check li:before{content:"✓";color:var(--green);font-weight:800;margin-right:9px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){.introgrid,.cols,.three{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.hero{padding:36px 20px}.wrap{padding:15px 12px}section{padding:18px}}
+@media(max-width:520px){.introgrid,.cols,.three,.timeline{grid-template-columns:1fr}.top{padding:9px 12px}.hero h1{font-size:34px}}
+@media print{.top,nav{display:none}.hero{background:white;color:#111;padding:20px}.hero p,.eyebrow{color:#333}.wrap{padding:0}.metric,section{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">SOLERA · PRINCIPAL ENGINEER DEMO</div><div><button onclick="window.print()">Print / Save PDF</button></div></div>
+<header class="hero">
+<div class="eyebrow">Solution walkthrough · System design demonstration</div>
+<h1>AI-Assisted Vehicle Damage Assessment & Claims Processing</h1>
+<p>A controlled Agentic AI workflow that turns accident evidence into an explainable claim assessment—with human authority retained for high-impact decisions.</p>
+<div class="chips"><span>Python Streamlit UI</span><span>FastAPI</span><span>LangGraph</span><span>Computer Vision</span><span>RAG + pgvector</span><span>.NET Core</span><span>Kafka</span><span>Azure-ready</span></div>
+</header>
+<div class="wrap">
+<div class="introgrid">
+<div class="metric"><strong>One claim journey</strong><span>Submission → assessment → adjuster decision</span></div>
+<div class="metric"><strong>Specialized AI</strong><span>Vision · Policy · Fraud · Decision support</span></div>
+<div class="metric"><strong>Controlled autonomy</strong><span>Deterministic business rules + human approval</span></div>
+</div>
+<nav><a href="#story">Demo story</a><a href="#architecture">Architecture</a><a href="#journey">Live walkthrough</a><a href="#agents">Agent workflow</a><a href="#data">Data & APIs</a><a href="#security">Security</a><a href="#operations">Operations</a><a href="#script">Presenter script</a><a href="#questions">Q&A</a></nav>
+
+<section id="story"><h2>01 · The business problem</h2><p class="sub">Open with the customer and adjuster pain point before showing technology.</p>
+<div class="cols three"><div class="card"><h4>Slow claim intake</h4><p>Photos, forms and policy documents arrive through different channels and require manual review.</p></div><div class="card"><h4>Inconsistent assessment</h4><p>Damage interpretation and repair estimates can vary between reviewers and repair partners.</p></div><div class="card"><h4>Limited traceability</h4><p>It can be difficult to connect a recommendation to the evidence and policy clause behind it.</p></div></div>
+<div class="callout green"><b>Proposed outcome:</b> Reduce manual effort and assessment turnaround while improving consistency, traceability and adjuster productivity. Actual benefits must be measured in a pilot.</div>
+<h3>Demo scenario</h3><p>A customer reports a low-speed collision. The vehicle has visible front-bumper and headlamp damage. The customer submits four photographs and an incident description. The platform checks policy evidence, analyzes the photographs, identifies any risk indicators, prepares a repair estimate and sends the case to an adjuster because the headlamp-area assessment needs confirmation.</p>
+</section>
+
+<section id="architecture"><h2>02 · Solution architecture</h2><p class="sub">Explain the boundaries and ownership—not just the technology names.</p>
+<div class="diagram">
+<div class="layer lblue"><b>Python Streamlit UI</b><small>Customer claim form · Evidence upload · Claim dashboard · Adjuster workbench</small></div><div class="arrow">↓ HTTPS + OIDC</div>
+<div class="layer lteal"><b>Python FastAPI application layer</b><small>Authentication context · Input validation · Claim APIs · Status / result APIs</small></div><div class="arrow">↓ REST commands + Kafka events</div>
+<div class="layer lpurple"><b>LangGraph AI orchestration</b><small>Durable state · Parallel agents · Conditional routing · Checkpoint / resume</small><div class="agents"><div class="agent">Damage assessment<br><small>Vision model</small></div><div class="agent">Policy coverage<br><small>RAG + rules</small></div><div class="agent">Fraud indicators<br><small>ML + rules</small></div><div class="agent">Repair estimate<br><small>Deterministic tool</small></div><div class="agent">Decision support<br><small>LLM synthesis</small></div><div class="agent">Workflow guard<br><small>Validation / escalation</small></div></div></div><div class="arrow">↓ authorized internal APIs</div>
+<div class="layer lorange"><b>ASP.NET Core business services</b><small>Claims · Policy · Vehicle · Repair catalog · Settlement · Notification · Audit</small></div><div class="arrow">↓</div>
+<div class="layer"><b>Data and messaging</b><small>PostgreSQL / SQL Server · pgvector · Blob Storage · Redis · Kafka</small></div>
+</div>
+<h3>Why hybrid Python + .NET?</h3><table><tr><th>Python owns</th><th>.NET owns</th></tr><tr><td>AI orchestration, vision/ML inference, RAG, prompt and model evaluation, Streamlit UI.</td><td>Claim lifecycle, policy and vehicle domain logic, financial calculations, authorization and settlement integration.</td></tr></table>
+<div class="callout"><b>Key architecture decision:</b> AI agents recommend; business services decide whether an operation is permitted. The LLM does not own claim state or money movement.</div>
+</section>
+
+<section id="journey"><h2>03 · Demo walkthrough: one claim from start to finish</h2><p class="sub">Use this sequence when showing the Streamlit screens. Each screen should have a clear purpose and a visible outcome.</p>
+<div class="timeline">
+<div class="step"><b>Screen 1 · Claim intake</b>Enter customer, vehicle, policy and accident details.<small>Output: claim reference.</small></div>
+<div class="step"><b>Screen 2 · Evidence upload</b>Upload four vehicle photos and incident document.<small>Output: evidence IDs and validation status.</small></div>
+<div class="step"><b>Screen 3 · Assessment progress</b>Show graph steps and agent status.<small>Output: completed / pending tasks.</small></div>
+<div class="step"><b>Screen 4 · Damage report</b>Show detected component, damage type, confidence and image region.<small>Output: structured findings.</small></div>
+<div class="step"><b>Screen 5 · Policy findings</b>Show matching policy clauses and source citations.<small>Output: coverage evidence and caveats.</small></div>
+<div class="step"><b>Screen 6 · Fraud indicators</b>Show risk signals and explanations, not a fraud verdict.<small>Output: risk band and route.</small></div>
+<div class="step"><b>Screen 7 · Repair estimate</b>Show parts, labor, paint, tax and deductible line items.<small>Output: reproducible estimate.</small></div>
+<div class="step"><b>Screen 8 · Adjuster review</b>Show recommendation, evidence and approve / request info / inspect actions.<small>Output: authorized decision audit.</small></div>
+</div>
+<h3>Suggested demo data</h3><table><tr><th>Field</th><th>Sample value</th></tr><tr><td>Claim reference</td><td>CLM-DEMO-1001</td></tr><tr><td>Vehicle</td><td>2022 mid-size sedan (sample vehicle)</td></tr><tr><td>Incident</td><td>Low-speed front collision</td></tr><tr><td>Evidence</td><td>Front view, left-front angle, right-front angle, close-up</td></tr><tr><td>Detected visible damage</td><td>Front bumper dent / scratch; possible headlamp-area damage</td></tr><tr><td>Policy result</td><td>Potential own-damage coverage; subject to policy validation</td></tr><tr><td>Fraud result</td><td>Low risk indicators in this synthetic example</td></tr><tr><td>Workflow route</td><td>Adjuster review due to uncertainty near headlamp</td></tr></table>
+<div class="callout amber"><b>Demo integrity:</b> Label all synthetic data and simulated model outputs clearly. Do not present sample confidence, coverage or cost as a real insurer decision or validated model performance.</div>
+</section>
+
+<section id="agents"><h2>04 · Agent orchestration and decision flow</h2>
+<pre>ClaimSubmitted event
+        |
+        v
+  Initialize workflow
+        |
+        v
+  Validate claim + evidence
+        |
+        +---- evidence missing ----> Request more information
+        |
+        v
+  Parallel assessment
+   /       |        \
+Vision   Policy     Fraud
+   \       |        /
+        v
+  Validate structured outputs
+        |
+        v
+  Deterministic repair estimate
+        |
+        v
+  Decision-support synthesis
+        |
+        v
+  Business routing rules
+   /          |            \
+Adjuster   Inspection   Investigation
+        |
+        v
+Authorized human decision
+        |
+        v
+Claims Service records state</pre>
+<h3>Agent responsibilities and guardrails</h3><table><tr><th>Agent</th><th>Returns</th><th>Must not do</th></tr><tr><td>Damage</td><td>Visible component, damage class, severity, region, confidence.</td><td>Claim hidden damage is proven or approve claim.</td></tr><tr><td>Policy RAG</td><td>Relevant clauses, version, citations and uncertainty.</td><td>Invent coverage or bypass policy service.</td></tr><tr><td>Fraud</td><td>Risk indicators and model score.</td><td>Declare fraud or auto-reject.</td></tr><tr><td>Estimation</td><td>Versioned line-item calculation.</td><td>Use LLM arithmetic as financial authority.</td></tr><tr><td>Decision support</td><td>Evidence-backed summary and suggested route.</td><td>Approve, reject or pay.</td></tr></table>
+<div class="callout green"><b>Human-in-the-loop:</b> The graph pauses at a durable review state. The adjuster decision is sent to the Claims Service, which validates role, tenant, claim state and decision rules before committing it.</div>
+</section>
+
+<section id="data"><h2>05 · Data, APIs and event contracts</h2>
+<h3>Core entities</h3><pre>Tenant
+ └─ Customer ─ Vehicle ─ Policy
+                       └─ Claim
+                           ├─ ClaimEvidence
+                           ├─ DamageAssessment
+                           ├─ PolicyAssessment
+                           ├─ FraudAssessment
+                           ├─ RepairEstimate
+                           ├─ ClaimWorkflow
+                           ├─ ClaimDecision
+                           └─ AuditEvent</pre>
+<h3>API examples</h3><table><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr><tr><td>POST</td><td>/api/v1/claims</td><td>Create claim</td></tr><tr><td>POST</td><td>/api/v1/claims/{id}/evidence/upload-url</td><td>Get secure upload URL</td></tr><tr><td>POST</td><td>/api/v1/claims/{id}/assessment</td><td>Start asynchronous assessment (202)</td></tr><tr><td>GET</td><td>/api/v1/claims/{id}/status</td><td>Workflow progress</td></tr><tr><td>GET</td><td>/api/v1/claims/{id}/assessment</td><td>Assessment result</td></tr><tr><td>POST</td><td>/api/v1/claims/{id}/review</td><td>Authorized adjuster decision</td></tr></table>
+<h3>Kafka events</h3><div class="chips"><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.submitted</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.evidence.uploaded</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.damage.completed</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.policy.completed</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.fraud.completed</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.review.required</span><span style="background:#eaf0ff;color:#2457d6;border-color:#cbd8f8">claims.decision.recorded</span></div>
+<p>Use a transactional outbox, idempotent consumers, event versioning, bounded retries and DLQ. Kafka carries secure evidence references, not image binaries.</p>
+</section>
+
+<section id="security"><h2>06 · Security, governance and responsible AI</h2>
+<div class="cols"><div class="card"><h4>Identity and access</h4><p>OIDC/OAuth2, role-based access, object-level authorization and tenant isolation.</p></div><div class="card"><h4>Evidence protection</h4><p>Private Blob Storage, short-lived signed URLs, encryption and malware scanning.</p></div><div class="card"><h4>Agent containment</h4><p>Allowlisted tools, typed inputs, least privilege and server-side authorization.</p></div><div class="card"><h4>RAG protection</h4><p>Tenant/policy metadata filters, effective-date checks and citation validation.</p></div><div class="card"><h4>Auditability</h4><p>Model, prompt, document, tool, output and human-decision versions recorded.</p></div><div class="card"><h4>Responsible decisions</h4><p>Uncertain and high-impact cases route to qualified human reviewers.</p></div></div>
+<div class="callout amber">Never expose raw personal data, access tokens or private evidence in logs or prompts unless strictly necessary and approved. Apply retention and deletion policies.</div>
+</section>
+
+<section id="operations"><h2>07 · Reliability, scale and operations</h2>
+<table><tr><th>Concern</th><th>Design</th></tr><tr><td>LLM outage</td><td>Bounded retries, durable queue, checkpoint and manual fallback.</td></tr><tr><td>Duplicate Kafka event</td><td>Event ID deduplication and idempotent state changes.</td></tr><tr><td>Vision backlog</td><td>Separate worker pool; scale on queue depth / GPU utilization.</td></tr><tr><td>Slow assessment</td><td>Asynchronous API, per-step timeouts and progress endpoint.</td></tr><tr><td>Unsafe query or action</td><td>Typed tool schema, allowlist and backend authorization.</td></tr><tr><td>AI regression</td><td>Golden-set evaluation before model/prompt rollout.</td></tr></table>
+<h3>Monitor</h3><div class="cols three"><div class="card"><h4>Business</h4><p>Claims processed, time-to-decision, adjuster override rate.</p></div><div class="card"><h4>Platform</h4><p>API p95, queue lag, workflow duration, DLQ count.</p></div><div class="card"><h4>AI quality / cost</h4><p>Damage precision/recall, retrieval Recall@K, estimate deviation, tokens and cost per claim.</p></div></div>
+<h3>Azure deployment mapping</h3><p>Streamlit + FastAPI + workers: Azure Container Apps or AKS. GPU inference: suitable AKS GPU pool or managed inference. Data: Azure Database for PostgreSQL / Azure SQL and Blob Storage. Messaging: managed Kafka or Event Hubs Kafka endpoint after compatibility validation. Secrets: Key Vault. Monitoring: Azure Monitor + Application Insights + OpenTelemetry. Check target-region availability, quotas and pricing before finalizing.</p>
+</section>
+
+<section id="script"><h2>08 · Presenter script and timing</h2><p class="sub">A focused 12–15 minute architecture demo. Adjust based on whether the panel wants code, architecture or product flow.</p>
+<table><tr><th>Time</th><th>Show</th><th>Say</th></tr><tr><td>0–1 min</td><td>Business problem</td><td>“I’ll demonstrate how we reduce manual evidence handling while preserving adjuster authority.”</td></tr><tr><td>1–3 min</td><td>Architecture</td><td>“Python handles AI orchestration; .NET remains the system of record for claims and business decisions.”</td></tr><tr><td>3–7 min</td><td>Claim intake and agent progress</td><td>“The claim is accepted quickly, and the assessment runs asynchronously through Kafka and a durable graph.”</td></tr><tr><td>7–10 min</td><td>Damage, policy, fraud and estimate results</td><td>“Each specialist returns typed evidence. Financial calculations are deterministic, not generated by an LLM.”</td></tr><tr><td>10–12 min</td><td>Adjuster workbench</td><td>“The platform recommends a route; a human decision is authorized and committed by the Claims Service.”</td></tr><tr><td>12–15 min</td><td>Security and operations</td><td>“We designed for retries, idempotency, tenant isolation, auditability and measurable AI quality.”</td></tr></table>
+<div class="speaker"><b>Strong closing statement</b><br>“The differentiator is not simply adding an LLM to claims processing. It is building a controlled, observable and recoverable AI workflow that integrates with existing enterprise services, provides evidence for every recommendation and keeps high-impact decisions accountable.”</div>
+<h3>Demo readiness checklist</h3><ul class="check"><li>Use synthetic customer, policy and vehicle records.</li><li>Prepare sample images with permission to use them.</li><li>Show claim ID and workflow ID consistently across screens.</li><li>Have a known expected result for each agent.</li><li>Show at least one uncertainty path that requires human review.</li><li>Show policy clause citations and repair estimate line items.</li><li>Demonstrate one failure/retry or duplicate-event scenario if time permits.</li><li>Clearly label simulated outputs; do not imply production validation.</li><li>Keep a recorded screenshot/video fallback in case cloud services are unavailable.</li></ul>
+</section>
+
+<section id="questions"><h2>09 · Likely Principal Engineer questions</h2>
+<details><summary>Why LangGraph instead of a simple Python workflow?</summary><p>Use LangGraph when persisted state, conditional routing, checkpoint/resume and human interrupts are needed. For a short linear flow, a simple orchestrator is easier to operate.</p></details>
+<details><summary>Why not let the agent call every microservice?</summary><p>Expose narrow, typed tools. Each business service enforces authorization. The agent gets only the operations and data required for its task.</p></details>
+<details><summary>How do you avoid duplicate claim assessment?</summary><p>Outbox event IDs, idempotent consumers, workflow uniqueness constraints and safe replay of completed steps.</p></details>
+<details><summary>How do you measure whether damage detection is good enough?</summary><p>Use independently labeled images and report per-class precision/recall, severity confusion matrix, calibration and performance by vehicle type and image conditions.</p></details>
+<details><summary>How do you prevent policy hallucination?</summary><p>Retrieve policy-version-specific clauses with mandatory access filters, cite the source, validate deterministic rules and abstain on missing or conflicting evidence.</p></details>
+<details><summary>What happens if the LLM provider is down?</summary><p>Persist workflow state, retry transient errors within limits, avoid blocking claim intake and route unresolved cases to manual handling.</p></details>
+<details><summary>How do you prove business value?</summary><p>Compare pre/post pilot baselines for handling time, adjuster effort, estimate deviation, false-positive rate, customer turnaround, override rate and cost per claim.</p></details>
+</section>
+</div>
+<footer>Demo blueprint · Use synthetic data unless approved production data is explicitly available. Architecture and service choices require validation against insurer policies, legal requirements, workload and cloud-region availability.</footer>
+</body></html>
